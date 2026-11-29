@@ -1,0 +1,232 @@
+/* Sistema de Fidelización Fadwa
+   Paleta tomada del logo (public/logo.png): turquesa #30b0ae de fondo,
+   marrón #3a2315 del dibujo y la tipografía, dorado #b68839 del marco. */
+:root {
+  /* Exactamente el fondo de logo-icono.png, que es opaco: si no coincide,
+     se nota el cuadrado del icono contra la banda. */
+  --turquesa: #30b0af;        /* fondo del logo → banda de la cabecera */
+
+  --cafe-oscuro: #3a2315;     /* marrón del logo → texto y navegación */
+  --cafe: #5a3a26;            /* marrón medio → títulos y etiquetas */
+  --cafe-claro: #8a6a52;      /* texto atenuado */
+
+  --crema: #f4efe8;           /* fondo de página */
+  --crema-claro: #fbf7f1;     /* campos de formulario */
+  --borde: #e0d5c6;
+
+  /* El dorado del logo no da contraste suficiente con texto blanco encima
+     (3,2:1), así que se separa: el claro decora, el oscuro lleva texto. */
+  --acento: #b68839;          /* subrayados, foco, casillas */
+  --acento-oscuro: #8f6926;   /* botones, enlaces, cifras */
+  --acento-hover: #74531c;
+
+  --verde: #2e7d32;
+  --rojo: #c62828;
+  --naranja: #e65100;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* Contenido que solo anuncian los lectores de pantalla. No se puede usar
+   display:none ni visibility:hidden: eso también lo esconde de ellos. Se saca
+   del flujo y se reduce a 1px, así no ocupa lugar ni descuadra la cabecera. */
+.solo-lectores {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--crema);
+  color: var(--cafe-oscuro);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Cabecera ---------- */
+header {
+  background: var(--turquesa);
+  color: var(--cafe-oscuro);
+  padding: 16px 24px;
+  /* Tres columnas en vez de flex: así el logo queda centrado en la banda
+     exista o no el bloque de sesión, que solo se dibuja con sesión iniciada.
+     Si el nombre es muy largo la columna crece y el logo se corre, pero nunca
+     se superponen. */
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 14px;
+}
+header .logo {
+  grid-column: 2;
+  width: 56px; height: 56px;
+  object-fit: contain;
+}
+header .sesion {
+  grid-column: 3;
+  justify-self: end;
+  text-align: right;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+header .sesion a { color: var(--cafe-oscuro); text-decoration: none; font-weight: 600; }
+header .sesion a:hover { text-decoration: underline; }
+
+/* ---------- Navegación ---------- */
+nav {
+  background: var(--cafe-oscuro);
+  display: flex;
+  padding: 0 24px;
+  overflow-x: auto;
+}
+nav a {
+  color: rgba(255,255,255,.75);
+  padding: 14px 18px;
+  font-size: 14px; font-weight: 600;
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+  white-space: nowrap;
+}
+nav a:hover { color: #fff; }
+nav a.activo { color: #fff; border-bottom-color: var(--acento); }
+
+/* ---------- Contenido ---------- */
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 940px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+footer {
+  text-align: center;
+  padding: 18px 24px;
+  font-size: 12px;
+  color: var(--cafe-claro);
+  border-top: 1px solid var(--borde);
+}
+
+.tarjeta {
+  background: #fff;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 18px;
+}
+.tarjeta h2 {
+  font-size: 16px;
+  margin-bottom: 14px;
+  color: var(--cafe);
+}
+.tarjeta.angosta { max-width: 420px; margin-left: auto; margin-right: auto; }
+
+/* ---------- Formularios ---------- */
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: var(--cafe);
+}
+input[type=text], input[type=email], input[type=password], input[type=number], input[type=tel] {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--borde);
+  border-radius: 7px;
+  font-size: 15px;
+  font-family: inherit;
+  background: var(--crema-claro);
+  margin-bottom: 14px;
+}
+input:focus { outline: 2px solid var(--acento); background: #fff; }
+
+button {
+  background: var(--acento-oscuro);
+  color: #fff;
+  border: none;
+  border-radius: 7px;
+  padding: 11px 20px;
+  font-size: 15px; font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+}
+/* Casilla de consentimiento. `label` es display:block, así que la casilla y su
+   texto necesitan su propia caja para quedar lado a lado y no apilados. */
+.consentimiento { display: flex; gap: 10px; align-items: flex-start; margin: 4px 0 16px; }
+.consentimiento input[type=checkbox] {
+  width: 18px; height: 18px; margin-top: 2px; flex: 0 0 auto;
+  accent-color: var(--acento); cursor: pointer;
+}
+.consentimiento label { margin: 0; cursor: pointer; }
+.consentimiento .detalle { font-size: 13px; color: var(--cafe-claro); margin-top: 3px; }
+
+button:hover { background: var(--acento-hover); }
+button.secundario { background: var(--cafe-claro); }
+button.secundario:hover { background: var(--cafe); }
+button.peligro { background: var(--rojo); }
+button.peligro:hover { background: #8e1f1f; }
+
+.fila { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; }
+.fila > * { flex: 1; min-width: 160px; }
+.fila > button { flex: 0 0 auto; margin-bottom: 14px; }
+
+/* ---------- Avisos ---------- */
+.aviso {
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  font-size: 14px;
+  border-left: 4px solid;
+}
+.aviso.ok    { background: #e8f5e9; border-color: var(--verde);   color: #1b5e20; }
+.aviso.error { background: #ffebee; border-color: var(--rojo);    color: #8e1f1f; }
+.aviso.alerta{ background: #fff3e0; border-color: var(--naranja); color: #b34700; }
+
+/* ---------- Ficha de cliente ---------- */
+.ficha-cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--borde);
+}
+.ficha-cabecera .nombre { font-size: 19px; font-weight: 700; }
+.ficha-cabecera .run { font-size: 14px; color: var(--cafe-claro); }
+.saldo { text-align: right; }
+.saldo .puntos { font-size: 30px; font-weight: 700; color: var(--acento-oscuro); line-height: 1; }
+.saldo .equivale { font-size: 13px; color: var(--cafe-claro); }
+
+/* ---------- Tablas ---------- */
+.tabla-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--borde);
+  white-space: nowrap;
+}
+th { font-size: 12px; text-transform: uppercase; color: var(--cafe-claro); letter-spacing: .4px; }
+tbody tr:hover { background: var(--crema-claro); }
+td.num, th.num { text-align: right; }
+.positivo { color: var(--verde); font-weight: 600; }
+.negativo { color: var(--rojo); font-weight: 600; }
+.apagado { color: var(--cafe-claro); }
+.vacio { text-align: center; padding: 28px; color: var(--cafe-claro); font-size: 14px; }
+
+/* ---------- Enlaces ---------- */
+a.enlace { color: var(--acento-oscuro); font-weight: 600; text-decoration: none; }
+a.enlace:hover { text-decoration: underline; }
+.pie-form { margin-top: 14px; font-size: 14px; text-align: center; }

@@ -1,0 +1,24 @@
+# Configuración de la carpeta pública.
+
+Options -Indexes
+DirectoryIndex index.php
+
+<IfModule mod_headers.c>
+    # Impide que el navegador "adivine" el tipo de un archivo servido.
+    Header always set X-Content-Type-Options "nosniff"
+
+    # El sitio no se puede incrustar en un iframe ajeno (clickjacking).
+    Header always set X-Frame-Options "SAMEORIGIN"
+
+    # No filtrar la dirección completa al salir hacia otro sitio.
+    Header always set Referrer-Policy "same-origin"
+</IfModule>
+
+# Forzar HTTPS. Descomenta cuando el certificado ya esté instalado:
+# la cookie de sesión viaja con 'secure', así que sin HTTPS no habría login.
+#
+# <IfModule mod_rewrite.c>
+#     RewriteEngine On
+#     RewriteCond %{HTTPS} off
+#     RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# </IfModule>

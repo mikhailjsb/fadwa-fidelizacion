@@ -1,0 +1,14 @@
+# Credenciales de la base de datos. NUNCA se versiona: si entra una vez al
+# historial, queda ahí aunque después lo borres del archivo.
+/config.php
+
+# Respaldos de la base
+*.sql.gz
+/respaldos/
+
+# Configuración local de Claude Code (permisos de esta máquina)
+/.claude/settings.local.json
+
+# Basura del sistema
+.DS_Store
+Thumbs.db

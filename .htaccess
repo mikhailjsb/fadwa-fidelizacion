@@ -1,0 +1,32 @@
+# =====================================================================
+# Red de seguridad para hostings donde NO se puede mover el document root
+# a public/.
+#
+# Lo correcto es apuntar el document root a public/ y que este archivo no
+# haga falta. Pero si el hosting no lo permite y el sitio queda sirviendo
+# la carpeta completa, esto impide que se descarguen las credenciales, el
+# código fuente y el esquema de la base.
+#
+# Compruébalo después de subir: pedir /config.php debe dar 403, no el
+# contenido del archivo.
+# =====================================================================
+
+Options -Indexes
+
+# Apache 2.4
+<IfModule mod_authz_core.c>
+    <FilesMatch "^(config|config\.example)\.php$|\.(sql|md|json|lock)$">
+        Require all denied
+    </FilesMatch>
+</IfModule>
+
+# Apache 2.2
+<IfModule !mod_authz_core.c>
+    <FilesMatch "^(config|config\.example)\.php$|\.(sql|md|json|lock)$">
+        Order allow,deny
+        Deny from all
+    </FilesMatch>
+</IfModule>
+
+# Carpetas que nunca deben servirse por web
+RedirectMatch 403 ^/(src|bin)/.*$
